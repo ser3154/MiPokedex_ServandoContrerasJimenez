@@ -45,11 +45,13 @@ fun AddPokemonScreen(innerPadding: PaddingValues, addPokemonViewModel: AddPokemo
     val name = remember { TextFieldState() }
     val description = remember { TextFieldState() }
     var openType by remember { mutableStateOf(false) }
-    val type = remember { TextFieldState(pokemonTypes[0]) }
-    var height = remember { TextFieldState() }
-    var weight = remember { TextFieldState() }
-    var ability = remember { TextFieldState() }
-    var favorite = remember { mutableStateOf(false) }
+    val type = remember { TextFieldState(pokemonTypes.getOrElse(0) { "" }) }
+    val height = remember { TextFieldState() }
+    val weight = remember { TextFieldState() }
+    val ability = remember { TextFieldState() }
+
+
+    var favorite by remember { mutableStateOf(false) }
 
     val pokemonList by addPokemonViewModel.pokemons.collectAsStateWithLifecycle()
 
@@ -58,11 +60,12 @@ fun AddPokemonScreen(innerPadding: PaddingValues, addPokemonViewModel: AddPokemo
     }
 
     Column(
-        Modifier.fillMaxSize().padding(innerPadding),
+        Modifier
+            .fillMaxSize()
+            .padding(innerPadding),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(15.dp)
     ) {
-
         Text("Agregar pokemon", style = Typography.titleLarge)
         Spacer(Modifier.size(20.dp))
 
@@ -82,7 +85,6 @@ fun AddPokemonScreen(innerPadding: PaddingValues, addPokemonViewModel: AddPokemo
                 trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = openType) },
                 modifier = Modifier.menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
             )
-
             ExposedDropdownMenu(expanded = openType, onDismissRequest = { openType = false }) {
                 pokemonTypes.forEach { t ->
                     DropdownMenuItem(
@@ -99,18 +101,32 @@ fun AddPokemonScreen(innerPadding: PaddingValues, addPokemonViewModel: AddPokemo
         TextField(state = description, label = { Text("Descripcion") })
         Spacer(Modifier.size(15.dp))
 
-        TextField(state = weight, label = {Text("Peso")}, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number))
+        TextField(
+            state = weight,
+            label = { Text("Peso") },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
+        )
         Spacer(Modifier.size(15.dp))
 
-        TextField(state = height, label = {Text("Altura")}, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number))
+        TextField(
+            state = height,
+            label = { Text("Altura") },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
+        )
         Spacer(Modifier.size(15.dp))
 
-        TextField(state = ability, label = {Text("Habilidad")})
+        TextField(state = ability, label = { Text("Habilidad") })
         Spacer(Modifier.size(15.dp))
 
-        Row() {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
             Text("Favorito:")
-            Switch(favorite, {favorite=it})
+            Switch(
+                checked = favorite,
+                onCheckedChange = { favorite = it }
+            )
         }
 
         Button(onClick = {
