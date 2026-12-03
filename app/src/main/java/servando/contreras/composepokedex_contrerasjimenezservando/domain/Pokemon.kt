@@ -5,6 +5,7 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class Pokemon(
+    val id: Int,
     val name: String,
     val number: Int,
     val type: String,
@@ -15,5 +16,5 @@ data class Pokemon(
     val ability: String,
     val image: Int,
     var imageSQL: ByteArray? = null,
-    val companionSince: Long = 0L
+    var imageURL: String? = null
 )
